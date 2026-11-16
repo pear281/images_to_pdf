@@ -1,6 +1,6 @@
 from PIL import Image, ImageFile
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PosixPath
 
 suitable_image_extensions = ('.jpeg', '.jpg', '.png', '.gif', '.webp')
 
@@ -18,25 +18,27 @@ def save_pdf(out_path: str | Path, images: list[ImageFile.ImageFile]):
     except IndexError:
         print("Error:\nNo files to convert.")
 
-def make_out_path():
+def make_out_path() -> str:
     date_time = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_name = f"{date_time}.pdf"
-    return out_name
+    out_path = f"{date_time}.pdf"
+    return out_path
 
-def make_list_of_images(path: Path):
+def make_list_of_images(path: Path | str) -> list[ImageFile.ImageFile]:
+    if type(path) == Path or type(path) == PosixPath:
+        files = path.iterdir()
+    elif type(path) == str:
+        files = [Path(file.strip()) for file in path.split(',')]
     try:
         images = []
-        for file in path.iterdir():
+        for file in files:
             if file.name.endswith(suitable_image_extensions):
-                image = Image.open(path / file)
+                image = Image.open(file)
                 images.append(image)
     except Exception as ex:
         print("Error: ", ex, '\n', "Unexpectable format or smth idk", sep='')
     return images
         
-def main(path: Path = Path.cwd(), out_path = ""):
-    images = make_list_of_images(path)
-    out_path = out_path if out_path else make_out_path()
+def main(path: Path, out_path: Path | str, images:list[ImageFile.ImageFile]):
     save_pdf(out_path, images)
 
 if __name__ == "__main__":
