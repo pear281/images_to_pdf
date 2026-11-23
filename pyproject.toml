@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A simpleinstrument for making one pdf file from several images"
 readme = "README.md"
 authors = [
-    { name = "pear281", email = "<>" }
+    { name = "pear281", email = "nicholas.sweetheart.wilde@gmail.com" }
 ]
 requires-python = ">=3.13"
 dependencies = [

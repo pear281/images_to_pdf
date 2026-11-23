@@ -13,5 +13,8 @@ images-to-pdf --help
 ```
 
 ## Requirements
-
 - Python>=3.13
+
+## Dependencies
+- pillow>=13.0.0
+- typer>=0.28.0

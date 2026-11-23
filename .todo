@@ -1,13 +1,10 @@
 TO DO:
-    write README;
-    add description and improve --help;
+    add description and improve --help, maybe create a seporate file for help hints;
 
 BUGS TO FIX:
-    images of different dimesnsions must be alligned (maybe by choice);
 
 FLAGS TO IMPLEMENT:
-    --file -f SEVERAL_IMAGES_TO_CONVERT - to specify files to convert;
-    --verbose -v - to enable verbose mode;
+    --file -f SEVERAL_IMAGES_TO_CONVERT - to specify files to convert;      #
 
 FUTURE:
     idk add some functional;
