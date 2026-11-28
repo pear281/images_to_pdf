@@ -2,9 +2,18 @@
 
 A simple CLI tool for converting several images to a single pdf file. Written in Python.
 
-## Install
+## Installation
+Clone this repository;
+
+Install in your current environment:
 ```bash
 pip install .
+```
+
+OR install as an isolated CLI (you'll need pipx):
+
+```bash
+pipx install .
 ```
 
 ## Run
