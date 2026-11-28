@@ -37,12 +37,13 @@ def make_out_path(output) -> PosixPath | WindowsPath:
 
 def make_list_of_images(path: Path | str) -> list[ImageFile.ImageFile]:
     if type(path) in (Path, PosixPath, WindowsPath):
-        files = path.iterdir()
+        files = sorted(path.iterdir(), key=lambda p: p.name.lower())
     elif type(path) == str:
         files = [Path(file.strip()).resolve() for file in path.split(',')]
     try:
         images = []
         for file in files:
+            print(file.name)
             if file.name.endswith(suitable_image_extensions):
                 image = Image.open(file)
                 images.append(image)
