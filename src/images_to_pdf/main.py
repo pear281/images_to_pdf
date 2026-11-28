@@ -1,6 +1,6 @@
 from PIL import Image, ImageFile
 from datetime import datetime
-from pathlib import Path, PosixPath
+from pathlib import Path, PosixPath, WindowsPath
 
 suitable_image_extensions = ('.jpeg', '.jpg', '.png', '.gif', '.webp')
 
@@ -18,23 +18,28 @@ def save_pdf(out_path: str | Path, images: list[ImageFile.ImageFile]):
     except IndexError:
         print("Error: No files to convert.")
 
-def make_out_name() -> str:
+def make_out_name(override="") -> str:
     date_time = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_name = f"{date_time}.pdf"
+    out_name = f"{date_time}{override}.pdf"
     return out_name
 
-def make_out_path(output) -> PosixPath:
+def make_out_path(output) -> PosixPath | WindowsPath:
     output_p = Path(output).resolve()
     if output_p.is_dir():
-        return output_p / make_out_name()
+        out_path = output_p / make_out_name()
+        override_counter = 0
+        while out_path.is_file():
+            out_path = output_p / make_out_name(f"_{override_counter}")
+            override_counter += 1
+        return out_path
     else:
         return output_p
 
 def make_list_of_images(path: Path | str) -> list[ImageFile.ImageFile]:
-    if type(path) == Path or type(path) == PosixPath:
+    if type(path) in (Path, PosixPath, WindowsPath):
         files = path.iterdir()
     elif type(path) == str:
-        files = [Path(file.strip()) for file in path.split(',')]
+        files = [Path(file.strip()).resolve() for file in path.split(',')]
     try:
         images = []
         for file in files:
@@ -45,7 +50,7 @@ def make_list_of_images(path: Path | str) -> list[ImageFile.ImageFile]:
         print("Error: ", ex, '\n', "Unexpectable format or smth idk", sep='')
     return images
         
-def resize_images(raw_images: list[ImageFile.ImageFile]) -> list[ImageFile.ImageFile]:
+def resize_images(raw_images: list[ImageFile.ImageFile]) -> list[Image.Image]:
     resized_images: list[ImageFile.ImageFile] = []
     target_width = raw_images[0].width
     for img in raw_images:
